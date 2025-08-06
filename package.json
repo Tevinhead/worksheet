@@ -1,0 +1,30 @@
+{
+  "name": "commutative-property-worksheet",
+  "version": "1.0.0",
+  "description": "Professional worksheet for teaching commutative property of multiplication",
+  "main": "index.js",
+  "scripts": {
+    "preview": "node generate-preview.js",
+    "pdf": "node generate-pdf.js",
+    "pdf:pagedjs": "pagedjs-cli index.html -o output/worksheet.pdf",
+    "build": "npm run preview && npm run pdf",
+    "build-pdf": "pagedjs-cli index.html -o artifacts/worksheet.pdf",
+    "build-previews": "pdftoppm -png -rx 144 -ry 144 artifacts/worksheet.pdf artifacts/preview",
+    "check-a11y": "@axe-core/cli ./index.html --browser chromium"
+  },
+  "dependencies": {
+    "@axe-core/cli": "^4.8.2",
+    "@mermaid-js/mermaid-cli": "^10.6.1",
+    "canvas": "^2.11.2",
+    "chart.js": "^4.4.1",
+    "chromium": "^3.0.3",
+    "jsbarcode": "^3.11.6",
+    "odiff-bin": "^2.5.0",
+    "pagedjs-cli": "^0.4.3",
+    "puppeteer": "^24.15.0",
+    "puppeteer-core": "^24.15.0",
+    "qrcode": "^1.5.3",
+    "sharp": "^0.33.2",
+    "svgo": "^3.2.0"
+  }
+}

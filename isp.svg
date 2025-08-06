@@ -1,0 +1,56 @@
+<svg viewBox="0 0 150 150" xmlns="http://www.w3.org/2000/svg">
+  <!-- Building -->
+  <g id="building">
+    <rect x="30" y="40" width="70" height="90" fill="#607D8B" stroke="#333" stroke-width="2"/>
+    
+    <!-- Windows -->
+    <g id="windows">
+      <!-- Row 1 -->
+      <rect x="40" y="50" width="12" height="12" fill="#81D4FA" stroke="#333" stroke-width="1"/>
+      <rect x="59" y="50" width="12" height="12" fill="#81D4FA" stroke="#333" stroke-width="1"/>
+      <rect x="78" y="50" width="12" height="12" fill="#81D4FA" stroke="#333" stroke-width="1"/>
+      
+      <!-- Row 2 -->
+      <rect x="40" y="70" width="12" height="12" fill="#81D4FA" stroke="#333" stroke-width="1"/>
+      <rect x="59" y="70" width="12" height="12" fill="#81D4FA" stroke="#333" stroke-width="1"/>
+      <rect x="78" y="70" width="12" height="12" fill="#81D4FA" stroke="#333" stroke-width="1"/>
+      
+      <!-- Row 3 -->
+      <rect x="40" y="90" width="12" height="12" fill="#81D4FA" stroke="#333" stroke-width="1"/>
+      <rect x="59" y="90" width="12" height="12" fill="#81D4FA" stroke="#333" stroke-width="1"/>
+      <rect x="78" y="90" width="12" height="12" fill="#81D4FA" stroke="#333" stroke-width="1"/>
+    </g>
+    
+    <!-- Door -->
+    <rect x="55" y="105" width="20" height="25" fill="#8D6E63" stroke="#333" stroke-width="2"/>
+    <circle cx="70" cy="117" r="1.5" fill="#FFD54F"/>
+  </g>
+  
+  <!-- Satellite dish -->
+  <g id="satellite-dish">
+    <!-- Pole -->
+    <rect x="72" y="25" width="6" height="20" fill="#616161" stroke="#333" stroke-width="2"/>
+    
+    <!-- Dish -->
+    <path d="M 95 25 Q 75 15 55 25" fill="#FF5722" stroke="#333" stroke-width="2"/>
+    <circle cx="75" cy="22" r="3" fill="#333"/>
+    
+    <!-- Signal waves -->
+    <path d="M 85 20 Q 90 15 95 20" stroke="#2196F3" stroke-width="1.5" fill="none" stroke-linecap="round" opacity="0.8"/>
+    <path d="M 88 15 Q 95 8 102 15" stroke="#2196F3" stroke-width="1.5" fill="none" stroke-linecap="round" opacity="0.8"/>
+    <path d="M 91 10 Q 100 0 109 10" stroke="#2196F3" stroke-width="1.5" fill="none" stroke-linecap="round" opacity="0.8"/>
+  </g>
+  
+  <!-- ISP sign -->
+  <g id="sign">
+    <rect x="105" y="55" width="35" height="20" rx="2" fill="#FFEB3B" stroke="#333" stroke-width="2"/>
+    <text x="122.5" y="68" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" font-weight="bold" fill="#333">ISP</text>
+  </g>
+  
+  <!-- Friendly face on building -->
+  <g id="face">
+    <circle cx="60" cy="115" r="1.5" fill="#333"/>
+    <circle cx="70" cy="115" r="1.5" fill="#333"/>
+    <path d="M 57 120 Q 65 123 73 120" stroke="#333" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+  </g>
+</svg>

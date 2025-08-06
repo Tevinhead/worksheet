@@ -1,0 +1,57 @@
+# Dependencies
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Generated outputs
+artifacts/
+output/
+*.pdf
+*.png
+
+# Test and temporary files
+test-*.html
+*-test.html
+*-backup.html
+*-auto.html
+*-fixed.html
+*-compact.html
+*-revised.html
+*-final.html
+svg-test.*
+svg-preview.html
+
+# IDE and editor files
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+
+# Environment files
+.env
+.env.local
+.env.*.local
+
+# Logs
+logs/
+*.log
+
+# OS files
+desktop.ini
+
+# Batch files (local scripts)
+*.bat
+
+# Keep example worksheets but exclude test versions
+!morphological-awareness-worksheet-enhanced.html
+!grade3-fractions.html
+!internet-worksheet.html
+!plant-parts-premium.html
+!times-tables-grade3.html
+
+# Keep SVG assets
+!*.svg

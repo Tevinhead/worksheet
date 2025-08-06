@@ -1,0 +1,51 @@
+<svg viewBox="0 0 150 150" xmlns="http://www.w3.org/2000/svg">
+  <!-- Router body -->
+  <g id="router-body">
+    <rect x="30" y="60" width="90" height="50" rx="5" fill="#4CAF50" stroke="#333" stroke-width="2"/>
+    
+    <!-- Front panel detail -->
+    <rect x="35" y="70" width="80" height="30" fill="#388E3C" stroke="#333" stroke-width="1"/>
+  </g>
+  
+  <!-- Antennas -->
+  <g id="antennas">
+    <!-- Left antenna -->
+    <line x1="50" y1="60" x2="50" y2="35" stroke="#333" stroke-width="3" stroke-linecap="round"/>
+    <circle cx="50" cy="32" r="3" fill="#333"/>
+    
+    <!-- Right antenna -->
+    <line x1="100" y1="60" x2="100" y2="35" stroke="#333" stroke-width="3" stroke-linecap="round"/>
+    <circle cx="100" cy="32" r="3" fill="#333"/>
+  </g>
+  
+  <!-- WiFi signals -->
+  <g id="wifi-signals" opacity="0.8">
+    <!-- Left signals -->
+    <path d="M 40 30 Q 35 25 30 30" stroke="#2196F3" stroke-width="2" fill="none" stroke-linecap="round"/>
+    <path d="M 45 25 Q 35 15 25 25" stroke="#2196F3" stroke-width="2" fill="none" stroke-linecap="round"/>
+    <path d="M 50 20 Q 35 5 20 20" stroke="#2196F3" stroke-width="2" fill="none" stroke-linecap="round"/>
+    
+    <!-- Right signals -->
+    <path d="M 110 30 Q 115 25 120 30" stroke="#2196F3" stroke-width="2" fill="none" stroke-linecap="round"/>
+    <path d="M 105 25 Q 115 15 125 25" stroke="#2196F3" stroke-width="2" fill="none" stroke-linecap="round"/>
+    <path d="M 100 20 Q 115 5 130 20" stroke="#2196F3" stroke-width="2" fill="none" stroke-linecap="round"/>
+  </g>
+  
+  <!-- LED lights -->
+  <g id="leds">
+    <circle cx="45" cy="85" r="3" fill="#FFEB3B"/>
+    <circle cx="55" cy="85" r="3" fill="#4CAF50"/>
+    <circle cx="65" cy="85" r="3" fill="#FFEB3B"/>
+    <circle cx="75" cy="85" r="3" fill="#4CAF50"/>
+  </g>
+  
+  <!-- Friendly face -->
+  <g id="face">
+    <circle cx="85" cy="82" r="3" fill="#333"/>
+    <circle cx="95" cy="82" r="3" fill="#333"/>
+    <path d="M 80 88 Q 90 93 100 88" stroke="#333" stroke-width="2" fill="none" stroke-linecap="round"/>
+  </g>
+  
+  <!-- Base -->
+  <rect x="45" y="110" width="60" height="8" rx="4" fill="#616161" stroke="#333" stroke-width="2"/>
+</svg>

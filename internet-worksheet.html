@@ -1,0 +1,868 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>How the Internet Works - Grade 3 Worksheet</title>
+    <style>
+        @page {
+            size: A4;
+            margin: 12mm;
+        }
+
+        /* Custom Properties for Easy Theme Adjustments */
+        :root {
+            --primary-color: #1565C0;
+            --secondary-color: #FF6B35;
+            --accent-color: #4CAF50;
+            --background-light: #F8F9FA;
+            --background-section: #FFFFFF;
+            --text-primary: #212121;
+            --text-secondary: #616161;
+            --border-light: #E0E0E0;
+            --shadow-light: 0 2px 4px rgba(0,0,0,0.08);
+            --shadow-medium: 0 4px 8px rgba(0,0,0,0.12);
+        }
+
+        body {
+            font-family: 'Segoe UI', 'Arial', sans-serif;
+            line-height: 1.6;
+            color: var(--text-primary);
+            margin: 0;
+            padding: 0;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        .worksheet {
+            width: 210mm;
+            height: 297mm;
+            padding: 12mm;
+            box-sizing: border-box;
+            margin: 0 auto;
+            background: white;
+            position: relative;
+        }
+
+        .page-break {
+            page-break-after: always;
+            page-break-inside: avoid;
+        }
+
+        /* Typography Hierarchy */
+        h1 {
+            color: var(--primary-color);
+            font-size: 24pt;
+            font-weight: 700;
+            text-align: center;
+            margin: 0 0 15px 0;
+            letter-spacing: -0.5px;
+        }
+
+        .student-info {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 20px;
+            padding: 12px;
+            background-color: var(--background-light);
+            border-radius: 8px;
+            border: 1px solid var(--border-light);
+        }
+
+        .student-info div {
+            display: flex;
+            align-items: center;
+            flex: 1;
+        }
+
+        .student-info label {
+            font-weight: 600;
+            margin-right: 8px;
+            color: var(--text-secondary);
+            font-size: 12pt;
+        }
+
+        .student-info input {
+            border: none;
+            border-bottom: 2px solid var(--primary-color);
+            background: transparent;
+            width: 100%;
+            max-width: 140px;
+            font-size: 12pt;
+            padding: 4px 0;
+            color: var(--text-primary);
+            transition: border-color 0.3s ease;
+        }
+
+        .student-info input:focus {
+            outline: none;
+            border-bottom-color: var(--secondary-color);
+        }
+
+        .learning-objectives {
+            background: linear-gradient(135deg, #E3F2FD 0%, #F3E5F5 100%);
+            padding: 18px;
+            border-radius: 12px;
+            margin-bottom: 20px;
+            border: 2px solid var(--primary-color);
+            box-shadow: var(--shadow-light);
+            page-break-inside: avoid;
+        }
+
+        .learning-objectives h2 {
+            color: var(--primary-color);
+            font-size: 18pt;
+            font-weight: 600;
+            margin: 0 0 12px 0;
+            display: flex;
+            align-items: center;
+        }
+
+        .learning-objectives h2::before {
+            content: "📚";
+            margin-right: 10px;
+            font-size: 20pt;
+        }
+
+        .learning-objectives ul {
+            margin: 0;
+            padding-left: 24px;
+        }
+
+        .learning-objectives li {
+            margin: 8px 0;
+            font-size: 12pt;
+            color: var(--text-primary);
+            line-height: 1.7;
+        }
+
+        .section {
+            margin-bottom: 20px;
+            padding: 18px;
+            background-color: var(--background-section);
+            border-radius: 10px;
+            border: 1px solid var(--border-light);
+            box-shadow: var(--shadow-light);
+            page-break-inside: avoid;
+        }
+
+        .section h3 {
+            color: var(--secondary-color);
+            font-size: 18pt;
+            font-weight: 600;
+            margin: 0 0 15px 0;
+            display: flex;
+            align-items: center;
+        }
+
+        .section-number {
+            background: linear-gradient(135deg, var(--secondary-color) 0%, #FF8A65 100%);
+            color: white;
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 12px;
+            font-weight: 700;
+            font-size: 14pt;
+            box-shadow: 0 2px 4px rgba(255,107,53,0.3);
+        }
+
+        /* Vocabulary Matching */
+        .matching-instructions {
+            font-style: italic;
+            color: var(--text-secondary);
+            font-size: 12pt;
+            margin-bottom: 15px;
+            padding: 10px;
+            background-color: #FFF9C4;
+            border-radius: 6px;
+            border-left: 4px solid #FFB300;
+        }
+
+        .matching-container {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 20px;
+            gap: 150px; /* STRICT: Exactly 150px gap for line drawing */
+        }
+
+        .matching-column {
+            flex: 1;
+            max-width: calc(50% - 75px);
+        }
+
+        .matching-item {
+            background-color: var(--background-section);
+            padding: 12px 15px;
+            margin: 12px 0;
+            border-radius: 10px;
+            border: 2px solid var(--accent-color);
+            display: flex;
+            align-items: center;
+            min-height: 60px;
+            box-shadow: var(--shadow-light);
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+            position: relative;
+        }
+
+        .matching-item:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-medium);
+        }
+
+        .matching-item svg {
+            width: 45px;
+            height: 45px;
+            margin-right: 12px;
+            filter: drop-shadow(0 2px 3px rgba(0,0,0,0.1));
+        }
+
+        .matching-item .number {
+            font-weight: 700;
+            font-size: 16pt;
+            color: var(--accent-color);
+            margin-right: 12px;
+            min-width: 25px;
+        }
+
+        .matching-item .letter {
+            font-weight: 700;
+            font-size: 16pt;
+            color: var(--secondary-color);
+            margin-right: 12px;
+            min-width: 25px;
+        }
+
+        .matching-item span:last-child {
+            font-size: 12pt;
+            line-height: 1.4;
+        }
+
+        /* Fill in the blanks */
+        .word-bank {
+            background: linear-gradient(135deg, #FFF8E1 0%, #FFECB3 100%);
+            padding: 18px;
+            border-radius: 12px;
+            border: 2px dashed #FF9800;
+            margin-bottom: 20px;
+            box-shadow: inset 0 2px 4px rgba(255,152,0,0.1);
+        }
+
+        .word-bank-title {
+            font-weight: 700;
+            color: #E65100;
+            margin-bottom: 12px;
+            font-size: 14pt;
+            display: flex;
+            align-items: center;
+        }
+
+        .word-bank-title::before {
+            content: "📝";
+            margin-right: 8px;
+            font-size: 16pt;
+        }
+
+        .word-pills {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .word-pill {
+            background-color: #FFE0B2;
+            padding: 8px 16px;
+            border-radius: 20px;
+            border: 2px solid #FF9800;
+            font-weight: 600;
+            font-size: 12pt;
+            box-shadow: 0 2px 4px rgba(255,152,0,0.2);
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .word-pill:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 6px rgba(255,152,0,0.3);
+        }
+
+        .fill-blank {
+            font-size: 14pt;
+            line-height: 2.2;
+            margin: 10px 0;
+            color: var(--text-primary);
+        }
+
+        .blank-line {
+            display: inline-block;
+            width: 200px; /* STRICT: Exactly 200px */
+            border-bottom: 2px solid var(--primary-color);
+            margin: 0 8px;
+            position: relative;
+            top: -3px;
+        }
+
+        /* Labeling Activity */
+        .labeling-instructions {
+            font-style: italic;
+            color: var(--text-secondary);
+            font-size: 12pt;
+            margin-bottom: 15px;
+        }
+
+        .labeling-diagram {
+            text-align: center;
+            margin: 30px 0;
+            position: relative;
+            padding: 20px;
+            background-color: var(--background-light);
+            border-radius: 12px;
+            border: 1px solid var(--border-light);
+        }
+
+        .labeling-diagram svg {
+            filter: drop-shadow(0 2px 4px rgba(0,0,0,0.1));
+        }
+
+        .label-box {
+            position: absolute;
+            background-color: white;
+            border: 2px solid #7B1FA2;
+            padding: 8px 15px;
+            border-radius: 8px;
+            font-size: 12pt;
+            font-weight: 600;
+            box-shadow: var(--shadow-medium);
+            min-width: 120px;
+        }
+
+        .labeling-hint {
+            text-align: center;
+            font-size: 11pt;
+            color: var(--text-secondary);
+            margin-top: 10px;
+            font-style: italic;
+        }
+
+        /* True/False */
+        .true-false-instructions {
+            font-style: italic;
+            color: var(--text-secondary);
+            font-size: 12pt;
+            margin-bottom: 15px;
+        }
+
+        .true-false-item {
+            margin: 20px 0;
+            padding: 15px;
+            background-color: var(--background-light);
+            border-radius: 8px;
+            border: 1px solid var(--border-light);
+            transition: background-color 0.2s ease;
+        }
+
+        .true-false-item:hover {
+            background-color: #F5F5F5;
+        }
+
+        .true-false-statement {
+            font-size: 13pt;
+            color: var(--text-primary);
+            margin-bottom: 10px;
+            font-weight: 500;
+        }
+
+        .true-false-options {
+            display: flex;
+            gap: 20px; /* STRICT: Exactly 20px spacing */
+            margin-left: 20px; /* STRICT: 20px indent */
+        }
+
+        .checkbox-label {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            cursor: pointer;
+            padding: 5px 10px;
+            border-radius: 6px;
+            transition: background-color 0.2s ease;
+        }
+
+        .checkbox-label:hover {
+            background-color: #E3F2FD;
+        }
+
+        .checkbox-label input[type="checkbox"] {
+            width: 14px; /* STRICT: Exactly 14px */
+            height: 14px;
+            cursor: pointer;
+            accent-color: var(--primary-color);
+        }
+
+        .checkbox-label span {
+            font-size: 12pt;
+            font-weight: 600;
+        }
+
+        /* Drawing Activity */
+        .drawing-section {
+            text-align: center;
+            margin: 20px 0;
+        }
+
+        .drawing-box {
+            width: 300px; /* STRICT: Exactly 300px wide */
+            height: 200px; /* STRICT: Exactly 200px tall */
+            border: 3px dashed #E91E63;
+            border-radius: 12px;
+            margin: 25px auto 20px;
+            background-color: #FCE4EC;
+            background-image: 
+                repeating-linear-gradient(
+                    transparent,
+                    transparent 19px,
+                    #FFE6EC 19px,
+                    #FFE6EC 20px
+                );
+            position: relative;
+            box-shadow: inset 0 2px 4px rgba(233,30,99,0.1);
+        }
+
+        .drawing-prompt {
+            position: absolute;
+            top: -30px; /* STRICT: Outside the drawing area */
+            left: 50%;
+            transform: translateX(-50%);
+            background-color: white;
+            padding: 5px 15px;
+            font-weight: 600;
+            color: #C2185B;
+            font-size: 13pt;
+            border: 2px solid #E91E63;
+            border-radius: 20px;
+            box-shadow: var(--shadow-light);
+        }
+
+        .drawing-hint {
+            font-size: 11pt;
+            color: var(--text-secondary);
+            font-style: italic;
+            margin-top: 10px;
+        }
+
+        /* Fun Facts */
+        .fun-facts {
+            background: linear-gradient(135deg, #E8F5E9 0%, #F9FBE7 100%);
+            padding: 20px;
+            border-radius: 12px;
+            border: 2px solid #66BB6A;
+            margin-top: 25px;
+            box-shadow: var(--shadow-light);
+            page-break-inside: avoid;
+        }
+
+        .fun-facts h4 {
+            color: #2E7D32;
+            margin: 0 0 15px 0;
+            font-size: 16pt;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+        }
+
+        .fun-facts h4::before {
+            content: "✨";
+            margin-right: 10px;
+            font-size: 20pt;
+        }
+
+        .fun-fact-item {
+            display: flex;
+            align-items: flex-start;
+            margin: 12px 0;
+            padding: 10px;
+            background-color: rgba(255,255,255,0.6);
+            border-radius: 8px;
+            transition: transform 0.2s ease;
+        }
+
+        .fun-fact-item:hover {
+            transform: translateX(5px);
+        }
+
+        .fun-fact-icon {
+            font-size: 18pt;
+            margin-right: 12px;
+            min-width: 30px;
+        }
+
+        .fun-fact-text {
+            font-size: 12pt;
+            line-height: 1.5;
+        }
+
+        /* Star Rating */
+        .star-rating {
+            text-align: center;
+            margin-top: 25px;
+            padding: 20px;
+            background: linear-gradient(135deg, #FFF8E1 0%, #FFECB3 100%);
+            border-radius: 12px;
+            border: 2px solid #FFB300;
+            box-shadow: var(--shadow-medium);
+        }
+
+        .star-rating p:first-child {
+            font-weight: 600;
+            font-size: 14pt;
+            color: var(--text-primary);
+            margin-bottom: 15px;
+        }
+
+        .stars {
+            font-size: 28pt;
+            color: #FFD700;
+            text-shadow: 0 2px 4px rgba(255,193,7,0.3);
+            letter-spacing: 8px;
+            margin: 10px 0;
+        }
+
+        .star-rating p:last-child {
+            font-size: 11pt;
+            color: var(--text-secondary);
+            font-style: italic;
+        }
+
+        @media print {
+            body {
+                -webkit-print-color-adjust: exact;
+                print-color-adjust: exact;
+            }
+
+            .worksheet {
+                margin: 0;
+                box-shadow: none;
+            }
+
+            .matching-item:hover,
+            .word-pill:hover,
+            .true-false-item:hover,
+            .checkbox-label:hover,
+            .fun-fact-item:hover {
+                transform: none;
+                box-shadow: none;
+                background-color: inherit;
+            }
+
+            /* Ensure proper page breaks */
+            .section {
+                page-break-inside: avoid;
+            }
+
+            .page-break {
+                display: block;
+                page-break-after: always;
+                height: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="worksheet">
+        <h1>How the Internet Works!</h1>
+        
+        <div class="student-info">
+            <div>
+                <label>Name:</label>
+                <input type="text">
+            </div>
+            <div>
+                <label>Date:</label>
+                <input type="text">
+            </div>
+            <div>
+                <label>Class:</label>
+                <input type="text">
+            </div>
+        </div>
+
+        <div class="learning-objectives">
+            <h2>Today We Will Learn</h2>
+            <ul>
+                <li>What makes the internet work</li>
+                <li>How computers talk to each other</li>
+                <li>Important internet words and what they mean</li>
+            </ul>
+        </div>
+
+        <div class="section">
+            <h3><span class="section-number">1</span>Match the Words!</h3>
+            <p class="matching-instructions">Draw lines to match each internet word with its picture and meaning.</p>
+            <div class="matching-container">
+                <div class="matching-column">
+                    <div class="matching-item">
+                        <span class="number">1.</span>
+                        <svg viewBox="0 0 150 150" xmlns="http://www.w3.org/2000/svg">
+                            <!-- IP Address SVG content -->
+                            <g transform="scale(1)">
+                                <rect x="35" y="60" width="80" height="70" fill="#FFD54F" stroke="#333" stroke-width="2"/>
+                                <path d="M 25 65 L 75 25 L 125 65 Z" fill="#F44336" stroke="#333" stroke-width="2"/>
+                                <rect x="95" y="35" width="20" height="30" fill="#8D6E63" stroke="#333" stroke-width="2"/>
+                                <rect x="60" y="90" width="30" height="40" fill="#8D6E63" stroke="#333" stroke-width="2"/>
+                                <circle cx="84" cy="110" r="2" fill="#FFD54F"/>
+                                <rect x="42" y="75" width="15" height="15" fill="#81D4FA" stroke="#333" stroke-width="2"/>
+                                <rect x="93" y="75" width="15" height="15" fill="#81D4FA" stroke="#333" stroke-width="2"/>
+                                <rect x="25" y="45" width="45" height="25" rx="3" fill="#FFFFFF" stroke="#333" stroke-width="2"/>
+                                <text x="47.5" y="62" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="bold" fill="#333">192</text>
+                            </g>
+                        </svg>
+                        <span>IP Address</span>
+                    </div>
+                    
+                    <div class="matching-item">
+                        <span class="number">2.</span>
+                        <svg viewBox="0 0 150 150" xmlns="http://www.w3.org/2000/svg">
+                            <!-- Router SVG content -->
+                            <g transform="scale(1)">
+                                <rect x="30" y="60" width="90" height="50" rx="5" fill="#4CAF50" stroke="#333" stroke-width="2"/>
+                                <rect x="35" y="70" width="80" height="30" fill="#388E3C" stroke="#333" stroke-width="1"/>
+                                <line x1="50" y1="60" x2="50" y2="35" stroke="#333" stroke-width="3" stroke-linecap="round"/>
+                                <circle cx="50" cy="32" r="3" fill="#333"/>
+                                <line x1="100" y1="60" x2="100" y2="35" stroke="#333" stroke-width="3" stroke-linecap="round"/>
+                                <circle cx="100" cy="32" r="3" fill="#333"/>
+                                <path d="M 40 30 Q 35 25 30 30" stroke="#2196F3" stroke-width="2" fill="none" stroke-linecap="round" opacity="0.8"/>
+                                <path d="M 110 30 Q 115 25 120 30" stroke="#2196F3" stroke-width="2" fill="none" stroke-linecap="round" opacity="0.8"/>
+                                <circle cx="45" cy="85" r="3" fill="#FFEB3B"/>
+                                <circle cx="55" cy="85" r="3" fill="#4CAF50"/>
+                                <circle cx="65" cy="85" r="3" fill="#FFEB3B"/>
+                                <circle cx="75" cy="85" r="3" fill="#4CAF50"/>
+                            </g>
+                        </svg>
+                        <span>Router</span>
+                    </div>
+                    
+                    <div class="matching-item">
+                        <span class="number">3.</span>
+                        <svg viewBox="0 0 150 150" xmlns="http://www.w3.org/2000/svg">
+                            <!-- Server SVG content (simplified) -->
+                            <g transform="scale(1)">
+                                <rect x="40" y="20" width="70" height="110" rx="3" fill="#455A64" stroke="#333" stroke-width="2"/>
+                                <rect x="45" y="25" width="60" height="18" fill="#78909C" stroke="#333" stroke-width="1"/>
+                                <circle cx="92" cy="34" r="3" fill="#4CAF50"/>
+                                <circle cx="99" cy="34" r="3" fill="#FFEB3B"/>
+                                <rect x="45" y="46" width="60" height="18" fill="#78909C" stroke="#333" stroke-width="1"/>
+                                <circle cx="92" cy="55" r="3" fill="#4CAF50"/>
+                                <circle cx="99" cy="55" r="3" fill="#4CAF50"/>
+                                <rect x="45" y="67" width="60" height="18" fill="#78909C" stroke="#333" stroke-width="1"/>
+                                <circle cx="92" cy="76" r="3" fill="#FFEB3B"/>
+                                <circle cx="99" cy="76" r="3" fill="#4CAF50"/>
+                            </g>
+                        </svg>
+                        <span>Server</span>
+                    </div>
+                </div>
+                
+                <div class="matching-column">
+                    <div class="matching-item">
+                        <span class="letter">A.</span>
+                        <span>A special computer that stores websites and games</span>
+                    </div>
+                    
+                    <div class="matching-item">
+                        <span class="letter">B.</span>
+                        <span>Like a house address but for computers</span>
+                    </div>
+                    
+                    <div class="matching-item">
+                        <span class="letter">C.</span>
+                        <span>Helps computers talk to each other</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="section">
+            <h3><span class="section-number">2</span>Fill in the Blanks!</h3>
+            
+            <div class="word-bank">
+                <div class="word-bank-title">Word Bank:</div>
+                <div class="word-pills">
+                    <span class="word-pill">Network</span>
+                    <span class="word-pill">ISP</span>
+                    <span class="word-pill">Internet</span>
+                    <span class="word-pill">Router</span>
+                </div>
+            </div>
+            
+            <div class="fill-blank">
+                1. A <span class="blank-line"></span> is a group of computers connected together.
+            </div>
+            
+            <div class="fill-blank">
+                2. The <span class="blank-line"></span> is a giant network that connects the whole world!
+            </div>
+            
+            <div class="fill-blank">
+                3. Your <span class="blank-line"></span> is a company that brings internet to your home.
+            </div>
+            
+            <div class="fill-blank">
+                4. A <span class="blank-line"></span> sends information to the right computer.
+            </div>
+        </div>
+
+        
+        
+        <div class="section">
+            <h3><span class="section-number">3</span>Label the Internet Connection!</h3>
+            <p class="labeling-instructions">Write the correct word in each box to show how we connect to the internet.</p>
+            
+            <!-- LAYOUT: Diagram with 30px margins for label pointers -->
+            <div class="labeling-diagram">
+                <svg width="600" height="200">
+                    <!-- Home -->
+                    <g transform="translate(50, 50)">
+                        <rect x="0" y="20" width="80" height="60" fill="#FFD54F" stroke="#333" stroke-width="2"/>
+                        <path d="M -10 25 L 40 0 L 90 25 Z" fill="#F44336" stroke="#333" stroke-width="2"/>
+                        <rect x="25" y="45" width="30" height="35" fill="#8D6E63" stroke="#333" stroke-width="2"/>
+                        <text x="40" y="100" text-anchor="middle" font-size="12" font-weight="bold">Your Home</text>
+                    </g>
+                    
+                    <!-- Arrow 1 -->
+                    <line x1="130" y1="80" x2="180" y2="80" stroke="#666" stroke-width="3" marker-end="url(#arrowhead)"/>
+                    
+                    <!-- Router -->
+                    <g transform="translate(180, 60)">
+                        <rect x="0" y="0" width="60" height="40" rx="5" fill="#4CAF50" stroke="#333" stroke-width="2"/>
+                        <line x1="15" y1="0" x2="15" y2="-15" stroke="#333" stroke-width="2"/>
+                        <line x1="45" y1="0" x2="45" y2="-15" stroke="#333" stroke-width="2"/>
+                        <circle cx="15" cy="-15" r="2" fill="#333"/>
+                        <circle cx="45" cy="-15" r="2" fill="#333"/>
+                    </g>
+                    
+                    <!-- Arrow 2 -->
+                    <line x1="240" y1="80" x2="290" y2="80" stroke="#666" stroke-width="3" marker-end="url(#arrowhead)"/>
+                    
+                    <!-- ISP Building -->
+                    <g transform="translate(290, 40)">
+                        <rect x="0" y="0" width="50" height="70" fill="#607D8B" stroke="#333" stroke-width="2"/>
+                        <rect x="10" y="10" width="10" height="10" fill="#81D4FA" stroke="#333" stroke-width="1"/>
+                        <rect x="30" y="10" width="10" height="10" fill="#81D4FA" stroke="#333" stroke-width="1"/>
+                        <rect x="10" y="30" width="10" height="10" fill="#81D4FA" stroke="#333" stroke-width="1"/>
+                        <rect x="30" y="30" width="10" height="10" fill="#81D4FA" stroke="#333" stroke-width="1"/>
+                        <path d="M 25 0 Q 25 -10 25 -20" stroke="#333" stroke-width="2"/>
+                        <path d="M 35 -15 Q 25 -20 15 -15" fill="#FF5722" stroke="#333" stroke-width="2"/>
+                    </g>
+                    
+                    <!-- Arrow 3 -->
+                    <line x1="340" y1="80" x2="390" y2="80" stroke="#666" stroke-width="3" marker-end="url(#arrowhead)"/>
+                    
+                    <!-- Internet/Globe -->
+                    <g transform="translate(420, 50)">
+                        <circle cx="0" cy="0" r="40" fill="#2196F3" stroke="#333" stroke-width="2"/>
+                        <ellipse cx="0" cy="0" rx="40" ry="15" fill="none" stroke="#333" stroke-width="1"/>
+                        <line x1="-40" y1="0" x2="40" y2="0" stroke="#333" stroke-width="1"/>
+                        <path d="M 0 -40 Q 20 0 0 40" fill="none" stroke="#333" stroke-width="1"/>
+                        <path d="M 0 -40 Q -20 0 0 40" fill="none" stroke="#333" stroke-width="1"/>
+                        <text x="0" y="60" text-anchor="middle" font-size="12" font-weight="bold">World Wide Web</text>
+                    </g>
+                    
+                    <!-- Arrow marker -->
+                    <defs>
+                        <marker id="arrowhead" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+                            <polygon points="0 0, 10 3.5, 0 7" fill="#666"/>
+                        </marker>
+                    </defs>
+                </svg>
+                
+                <!-- Label boxes -->
+                <div class="label-box" style="top: 30px; left: 200px;">___________</div>
+                <div class="label-box" style="top: 120px; left: 290px;">___________</div>
+                <div class="label-box" style="top: 30px; left: 400px;">___________</div>
+            </div>
+            
+            <p class="labeling-hint">Words to use: Router, ISP, Internet</p>
+        </div>
+
+        <div class="section">
+            <h3><span class="section-number">4</span>True or False?</h3>
+            <p class="true-false-instructions">Check ✓ the correct answer for each statement.</p>
+            
+            <div class="true-false-item">
+                <div class="true-false-statement">1. The internet is only in one country.</div>
+                <div class="true-false-options">
+                    <label class="checkbox-label">
+                        <input type="checkbox">
+                        <span>True</span>
+                    </label>
+                    <label class="checkbox-label">
+                        <input type="checkbox">
+                        <span>False</span>
+                    </label>
+                </div>
+            </div>
+            
+            <div class="true-false-item">
+                <div class="true-false-statement">2. Every computer has its own IP address.</div>
+                <div class="true-false-options">
+                    <label class="checkbox-label">
+                        <input type="checkbox">
+                        <span>True</span>
+                    </label>
+                    <label class="checkbox-label">
+                        <input type="checkbox">
+                        <span>False</span>
+                    </label>
+                </div>
+            </div>
+            
+            <div class="true-false-item">
+                <div class="true-false-statement">3. A server is like a big library for websites.</div>
+                <div class="true-false-options">
+                    <label class="checkbox-label">
+                        <input type="checkbox">
+                        <span>True</span>
+                    </label>
+                    <label class="checkbox-label">
+                        <input type="checkbox">
+                        <span>False</span>
+                    </label>
+                </div>
+            </div>
+        </div>
+
+        <div class="section drawing-section">
+            <h3><span class="section-number">5</span>Draw Your Dream Website!</h3>
+            
+            <div class="drawing-box">
+                <div class="drawing-prompt">What would your website look like?</div>
+            </div>
+            
+            <p class="drawing-hint">What would you put on your website? Games? Pictures? Stories?</p>
+        </div>
+
+        <div class="fun-facts">
+            <h4>Cool Internet Facts!</h4>
+            <div class="fun-fact-item">
+                <span class="fun-fact-icon">🚀</span>
+                <span class="fun-fact-text">The internet can send information around the world in less than 1 second!</span>
+            </div>
+            <div class="fun-fact-item">
+                <span class="fun-fact-icon">🌍</span>
+                <span class="fun-fact-text">Over 5 billion people use the internet - that's more than half the world!</span>
+            </div>
+            <div class="fun-fact-item">
+                <span class="fun-fact-icon">🎮</span>
+                <span class="fun-fact-text">The first website ever made is still online today from 1991!</span>
+            </div>
+        </div>
+
+        <div class="star-rating">
+            <p>How much did you learn today?</p>
+            <div class="stars">⭐ ⭐ ⭐ ⭐ ⭐</div>
+            <p>Circle the stars!</p>
+        </div>
+    </div>
+</body>
+</html>

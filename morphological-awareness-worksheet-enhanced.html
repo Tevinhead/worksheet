@@ -1,0 +1,880 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Morphological Awareness Intervention Worksheet</title>
+    <style>
+        /* Import Google Fonts for better typography */
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Open+Sans:wght@400;500;600&display=swap');
+        
+        /* CSS Variables for Premium Color Scheme */
+        :root {
+            --primary-color: #5C7CFA;
+            --secondary-color: #748FFC;
+            --accent-color: #91A7FF;
+            --success-color: #51CF66;
+            --warning-color: #FFD43B;
+            --danger-color: #FF6B6B;
+            --text-primary: #2D3436;
+            --text-secondary: #636E72;
+            --bg-light: #F8F9FA;
+            --bg-highlight: #E3F2FD;
+            --border-color: #DEE2E6;
+            --shadow-sm: 0 2px 4px rgba(0,0,0,0.08);
+            --shadow-md: 0 4px 8px rgba(0,0,0,0.12);
+        }
+        
+        @page {
+            size: A4;
+            margin: 12mm;
+        }
+        
+        body {
+            font-family: 'Open Sans', sans-serif;
+            line-height: 1.6;
+            margin: 0;
+            padding: 0;
+            color: var(--text-primary);
+            background-color: #ffffff;
+        }
+        
+        .worksheet {
+            width: 210mm;
+            height: 297mm;
+            padding: 12mm;
+            box-sizing: border-box;
+            margin: 0 auto;
+            background: white;
+            position: relative;
+        }
+        
+        /* Subtle page border design */
+        .worksheet::before {
+            content: '';
+            position: absolute;
+            top: 8mm;
+            left: 8mm;
+            right: 8mm;
+            bottom: 8mm;
+            border: 2px solid var(--bg-light);
+            border-radius: 12px;
+            pointer-events: none;
+        }
+        
+        /* Header Styles with Premium Design */
+        .header {
+            text-align: center;
+            margin-bottom: 25px;
+            padding: 20px;
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            border-radius: 12px;
+            color: white;
+            box-shadow: var(--shadow-md);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .header::before {
+            content: '📚';
+            position: absolute;
+            top: -20px;
+            right: -20px;
+            font-size: 80px;
+            opacity: 0.1;
+            transform: rotate(-15deg);
+        }
+        
+        h1 {
+            font-family: 'Poppins', sans-serif;
+            font-size: 26pt;
+            font-weight: 700;
+            color: white;
+            margin: 0 0 8px 0;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+        }
+        
+        .subtitle {
+            font-size: 14pt;
+            color: rgba(255,255,255,0.95);
+            margin: 5px 0;
+            font-weight: 500;
+        }
+        
+        /* Student Info Section with Icons */
+        .student-info {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 25px;
+            padding: 15px;
+            background-color: var(--bg-light);
+            border-radius: 8px;
+            font-size: 12pt;
+        }
+        
+        .info-field {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .info-field::before {
+            font-size: 16px;
+        }
+        
+        .info-field:nth-child(1)::before {
+            content: '👤';
+        }
+        
+        .info-field:nth-child(2)::before {
+            content: '📅';
+        }
+        
+        .info-field:nth-child(3)::before {
+            content: '🏫';
+        }
+        
+        .info-field span:first-of-type {
+            font-weight: 600;
+            color: var(--text-secondary);
+        }
+        
+        .info-line {
+            width: 140px;
+            border-bottom: 2px dotted var(--border-color);
+            display: inline-block;
+            transition: border-color 0.3s;
+        }
+        
+        .info-line:hover {
+            border-color: var(--primary-color);
+        }
+        
+        /* Learning Objectives with Enhanced Design */
+        .objectives {
+            background: linear-gradient(to right, #f8f9fa 0%, #e3f2fd 100%);
+            border-left: 4px solid var(--primary-color);
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 25px;
+            box-shadow: var(--shadow-sm);
+            position: relative;
+        }
+        
+        .objectives::before {
+            content: '🎯';
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            font-size: 24px;
+            opacity: 0.5;
+        }
+        
+        .objectives h2 {
+            font-family: 'Poppins', sans-serif;
+            font-size: 18pt;
+            font-weight: 600;
+            color: var(--primary-color);
+            margin: 0 0 12px 0;
+        }
+        
+        .objectives ul {
+            margin: 0;
+            padding-left: 0;
+            list-style: none;
+        }
+        
+        .objectives li {
+            margin-bottom: 8px;
+            font-size: 12pt;
+            padding-left: 25px;
+            position: relative;
+        }
+        
+        .objectives li::before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: var(--success-color);
+            font-weight: bold;
+            font-size: 14pt;
+        }
+        
+        /* Section Styles with Visual Enhancement */
+        .section {
+            margin-bottom: 30px;
+            page-break-inside: avoid;
+            padding: 20px;
+            background-color: #ffffff;
+            border-radius: 8px;
+            border: 1px solid var(--border-color);
+            box-shadow: var(--shadow-sm);
+            transition: box-shadow 0.3s;
+        }
+        
+        .section:hover {
+            box-shadow: var(--shadow-md);
+        }
+        
+        h3 {
+            font-family: 'Poppins', sans-serif;
+            font-size: 18pt;
+            font-weight: 600;
+            color: var(--primary-color);
+            margin: 0 0 12px 0;
+            padding-bottom: 8px;
+            border-bottom: 2px solid var(--accent-color);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        /* Section number badges */
+        h3::before {
+            content: attr(data-section);
+            background-color: var(--primary-color);
+            color: white;
+            font-size: 14pt;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-weight: 500;
+        }
+        
+        .instructions {
+            font-size: 12pt;
+            font-style: italic;
+            color: var(--text-secondary);
+            margin-bottom: 18px;
+            padding: 12px;
+            background-color: var(--bg-highlight);
+            border-radius: 6px;
+            border-left: 3px solid var(--secondary-color);
+        }
+        
+        .instructions::before {
+            content: '💡 ';
+            font-style: normal;
+        }
+        
+        /* Enhanced Matching Activity Styles */
+        .matching-activity {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 20px;
+            gap: 150px; /* Enforced 150px gap for line drawing */
+        }
+        
+        .matching-column {
+            width: calc(50% - 75px);
+        }
+        
+        .matching-item {
+            padding: 12px 16px;
+            margin-bottom: 15px;
+            background-color: var(--bg-light);
+            border: 2px solid var(--border-color);
+            border-radius: 8px;
+            font-size: 12pt;
+            min-height: 36px;
+            display: flex;
+            align-items: center;
+            transition: all 0.3s;
+            position: relative;
+        }
+        
+        .matching-item:hover {
+            background-color: var(--bg-highlight);
+            border-color: var(--primary-color);
+            transform: translateX(2px);
+        }
+        
+        .matching-column:first-child .matching-item::after {
+            content: '●';
+            position: absolute;
+            right: -8px;
+            color: var(--primary-color);
+            font-size: 8pt;
+        }
+        
+        .matching-column:last-child .matching-item::before {
+            content: '●';
+            position: absolute;
+            left: -8px;
+            color: var(--primary-color);
+            font-size: 8pt;
+        }
+        
+        .word-box {
+            display: inline-block;
+            background: linear-gradient(135deg, var(--bg-highlight), #ffffff);
+            padding: 10px 18px;
+            margin: 6px;
+            border-radius: 25px;
+            font-size: 12pt;
+            font-weight: 500;
+            border: 2px solid var(--accent-color);
+            box-shadow: var(--shadow-sm);
+            transition: all 0.3s;
+            cursor: pointer;
+        }
+        
+        .word-box:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-md);
+            background: var(--accent-color);
+            color: white;
+        }
+        
+        .fill-blank {
+            display: inline-block;
+            width: 200px;
+            border-bottom: 2px solid var(--primary-color);
+            margin: 0 8px;
+            font-size: 12pt;
+            transition: border-color 0.3s;
+            position: relative;
+        }
+        
+        .fill-blank:hover {
+            border-color: var(--secondary-color);
+        }
+        
+        /* Subtle guide dots for writing */
+        .fill-blank::after {
+            content: '...';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            color: var(--border-color);
+            font-size: 8pt;
+            letter-spacing: 3px;
+        }
+        
+        .word-building {
+            margin: 20px 0;
+        }
+        
+        .word-parts {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 20px;
+            font-size: 14pt;
+            padding: 15px;
+            background-color: var(--bg-light);
+            border-radius: 8px;
+            transition: background-color 0.3s;
+        }
+        
+        .word-parts:hover {
+            background-color: var(--bg-highlight);
+        }
+        
+        .part-box {
+            border: 2px solid var(--primary-color);
+            padding: 10px 16px;
+            border-radius: 8px;
+            background: linear-gradient(135deg, var(--bg-highlight), #ffffff);
+            min-width: 70px;
+            text-align: center;
+            font-weight: 600;
+            box-shadow: var(--shadow-sm);
+            transition: transform 0.3s;
+        }
+        
+        .part-box:hover {
+            transform: scale(1.05);
+        }
+        
+        .plus {
+            font-size: 20pt;
+            color: var(--primary-color);
+            font-weight: bold;
+        }
+        
+        .equals {
+            font-size: 20pt;
+            color: var(--success-color);
+            font-weight: bold;
+        }
+        
+        .answer-box {
+            border: 2px dashed var(--success-color);
+            padding: 10px 24px;
+            border-radius: 8px;
+            background-color: rgba(81, 207, 102, 0.1);
+            min-width: 140px;
+            transition: all 0.3s;
+        }
+        
+        .answer-box:hover {
+            border-style: solid;
+            background-color: rgba(81, 207, 102, 0.2);
+        }
+        
+        /* Enhanced Table Styles */
+        table {
+            width: 100%;
+            border-collapse: separate;
+            border-spacing: 0;
+            margin: 20px 0;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: var(--shadow-sm);
+        }
+        
+        th, td {
+            border: 1px solid var(--border-color);
+            padding: 12px 15px;
+            text-align: left;
+            font-size: 12pt;
+        }
+        
+        th {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            font-weight: 600;
+            color: white;
+            font-family: 'Poppins', sans-serif;
+        }
+        
+        td {
+            background-color: #ffffff;
+            transition: background-color 0.3s;
+        }
+        
+        tr:hover td {
+            background-color: var(--bg-highlight);
+        }
+        
+        tr:nth-child(even) td {
+            background-color: var(--bg-light);
+        }
+        
+        /* Enhanced Example Box */
+        .example-box {
+            background: linear-gradient(135deg, #fff3cd, #ffe8a1);
+            border: 2px solid var(--warning-color);
+            border-radius: 8px;
+            padding: 15px;
+            margin-bottom: 20px;
+            font-size: 12pt;
+            box-shadow: var(--shadow-sm);
+            position: relative;
+            padding-left: 45px;
+        }
+        
+        .example-box::before {
+            content: '💡';
+            position: absolute;
+            left: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 20px;
+        }
+        
+        .example-label {
+            font-weight: 600;
+            color: #856404;
+            font-family: 'Poppins', sans-serif;
+        }
+        
+        /* Bonus Section Styling */
+        .bonus-section {
+            background: linear-gradient(135deg, #f8f9fa, #e3f2fd);
+            border: 2px dashed var(--accent-color);
+            position: relative;
+        }
+        
+        .bonus-section h3::before {
+            content: '⭐';
+            background-color: var(--warning-color);
+        }
+        
+        /* Footer Styling */
+        .worksheet-footer {
+            text-align: center;
+            margin-top: 30px;
+            padding: 15px;
+            font-size: 11pt;
+            color: var(--text-secondary);
+            background-color: var(--bg-light);
+            border-radius: 8px;
+            border: 1px solid var(--border-color);
+        }
+        
+        .worksheet-footer::before {
+            content: '🌟 ';
+        }
+        
+        /* Fill-in Sentences Styling */
+        .fill-in-sentences {
+            font-size: 12pt;
+        }
+        
+        .sentence-item {
+            margin-bottom: 18px;
+            line-height: 1.8;
+            padding: 8px;
+            border-radius: 4px;
+            transition: background-color 0.3s;
+        }
+        
+        .sentence-item:hover {
+            background-color: var(--bg-light);
+        }
+        
+        /* Word Detective Styling */
+        .word-detective-items {
+            font-size: 12pt;
+        }
+        
+        .detective-item {
+            margin-bottom: 24px;
+            padding: 12px;
+            background-color: var(--bg-light);
+            border-radius: 8px;
+            border-left: 3px solid var(--primary-color);
+        }
+        
+        .detective-sentence {
+            font-size: 13pt;
+            margin-bottom: 10px;
+            color: var(--text-primary);
+        }
+        
+        .detective-answer {
+            font-size: 12pt;
+            color: var(--text-secondary);
+        }
+        
+        /* Bonus Create Your Own Styling */
+        .create-your-own {
+            font-size: 12pt;
+        }
+        
+        .create-item {
+            margin-bottom: 30px;
+            padding: 15px;
+            background-color: var(--bg-light);
+            border-radius: 8px;
+            border: 2px dashed var(--accent-color);
+        }
+        
+        .create-item label {
+            font-weight: 600;
+            color: var(--primary-color);
+            display: block;
+            margin-bottom: 8px;
+        }
+        
+        .sentence-line {
+            width: 100%;
+            border-bottom: 2px dotted var(--border-color);
+            margin-top: 10px;
+            height: 25px;
+        }
+        
+        /* Print Styles */
+        @media print {
+            .worksheet {
+                page-break-after: always;
+            }
+            
+            .section:hover {
+                box-shadow: var(--shadow-sm);
+            }
+            
+            .word-box:hover,
+            .matching-item:hover,
+            .part-box:hover {
+                transform: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="worksheet">
+        <!-- Header -->
+        <div class="header">
+            <h1>Morphological Awareness Builder</h1>
+            <div class="subtitle">Understanding Word Parts and Their Meanings</div>
+        </div>
+        
+        <!-- Student Information -->
+        <div class="student-info">
+            <div class="info-field">
+                <span>Name:</span>
+                <span class="info-line"></span>
+            </div>
+            <div class="info-field">
+                <span>Date:</span>
+                <span class="info-line"></span>
+            </div>
+            <div class="info-field">
+                <span>Class:</span>
+                <span class="info-line"></span>
+            </div>
+        </div>
+        
+        <!-- Learning Objectives -->
+        <div class="objectives">
+            <h2>Today's Learning Goals</h2>
+            <ul>
+                <li>Identify common prefixes and their meanings</li>
+                <li>Recognize suffixes and how they change word meanings</li>
+                <li>Find root words within larger words</li>
+                <li>Build new words using word parts</li>
+                <li>Understand how word parts create meaning</li>
+            </ul>
+        </div>
+        
+        <!-- Section 1: Prefix Identification -->
+        <div class="section">
+            <h3 data-section="1">Prefix Power</h3>
+            <div class="instructions">Match each prefix with its meaning by drawing a line.</div>
+            
+            <div class="example-box">
+                <span class="example-label">Example:</span> The prefix "un-" means "not" → unhappy means "not happy"
+            </div>
+            
+            <div class="matching-activity">
+                <div class="matching-column">
+                    <div class="matching-item">1. un-</div>
+                    <div class="matching-item">2. re-</div>
+                    <div class="matching-item">3. pre-</div>
+                    <div class="matching-item">4. dis-</div>
+                </div>
+                <div class="matching-column">
+                    <div class="matching-item">A. again</div>
+                    <div class="matching-item">B. not or opposite</div>
+                    <div class="matching-item">C. before</div>
+                    <div class="matching-item">D. not or opposite</div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Section 2: Root Word Identification -->
+        <div class="section">
+            <h3 data-section="2">Find the Root Word</h3>
+            <div class="instructions">Circle the root word in each word below.</div>
+            
+            <table>
+                <tr>
+                    <td>1. unhappy</td>
+                    <td>2. replay</td>
+                    <td>3. preview</td>
+                    <td>4. disagree</td>
+                </tr>
+                <tr>
+                    <td>5. colorful</td>
+                    <td>6. teacher</td>
+                    <td>7. quickly</td>
+                    <td>8. helpless</td>
+                </tr>
+            </table>
+        </div>
+        
+        <!-- Section 3: Word Building -->
+        <div class="section">
+            <h3 data-section="3">Build New Words</h3>
+            <div class="instructions">Combine the word parts to make a new word.</div>
+            
+            <div class="word-building">
+                <div class="word-parts">
+                    <span class="part-box">re</span>
+                    <span class="plus">+</span>
+                    <span class="part-box">read</span>
+                    <span class="equals">=</span>
+                    <span class="answer-box"></span>
+                </div>
+                
+                <div class="word-parts">
+                    <span class="part-box">help</span>
+                    <span class="plus">+</span>
+                    <span class="part-box">ful</span>
+                    <span class="equals">=</span>
+                    <span class="answer-box"></span>
+                </div>
+                
+                <div class="word-parts">
+                    <span class="part-box">un</span>
+                    <span class="plus">+</span>
+                    <span class="part-box">lock</span>
+                    <span class="equals">=</span>
+                    <span class="answer-box"></span>
+                </div>
+                
+                <div class="word-parts">
+                    <span class="part-box">care</span>
+                    <span class="plus">+</span>
+                    <span class="part-box">less</span>
+                    <span class="equals">=</span>
+                    <span class="answer-box"></span>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Section 4: Fill in the Blank -->
+        <div class="section">
+            <h3 data-section="4">Choose the Right Word</h3>
+            <div class="instructions">Use the word bank to fill in the blanks. Each word can only be used once.</div>
+            
+            <div style="margin-bottom: 15px;">
+                <span class="word-box">unhappy</span>
+                <span class="word-box">rewrite</span>
+                <span class="word-box">carefully</span>
+                <span class="word-box">teacher</span>
+                <span class="word-box">hopeless</span>
+            </div>
+            
+            <div class="fill-in-sentences">
+                <div class="sentence-item">1. Sarah had to <span class="fill-blank"></span> her story because it had too many mistakes.</div>
+                <div class="sentence-item">2. The <span class="fill-blank"></span> helped us understand prefixes and suffixes.</div>
+                <div class="sentence-item">3. Tom felt <span class="fill-blank"></span> when he couldn't solve the puzzle.</div>
+                <div class="sentence-item">4. Please handle the glass vase <span class="fill-blank"></span>.</div>
+                <div class="sentence-item">5. The rainy weather made everyone feel <span class="fill-blank"></span>.</div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Page 2 -->
+    <div class="worksheet">
+        <!-- Section 5: Suffix Meanings -->
+        <div class="section">
+            <h3 data-section="5">Suffix Meanings</h3>
+            <div class="instructions">Match each suffix with its meaning and example.</div>
+            
+            <div class="matching-activity">
+                <div class="matching-column">
+                    <div class="matching-item">1. -ful (hopeful)</div>
+                    <div class="matching-item">2. -less (careless)</div>
+                    <div class="matching-item">3. -ly (quickly)</div>
+                    <div class="matching-item">4. -er (teacher)</div>
+                </div>
+                <div class="matching-column">
+                    <div class="matching-item">A. in a certain way</div>
+                    <div class="matching-item">B. full of</div>
+                    <div class="matching-item">C. without</div>
+                    <div class="matching-item">D. person who</div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Section 6: Word Segmentation -->
+        <div class="section">
+            <h3 data-section="6">Break It Down</h3>
+            <div class="instructions">Divide each word into its parts (prefix + root + suffix). Some words may not have all three parts.</div>
+            
+            <table>
+                <thead>
+                    <tr>
+                        <th>Word</th>
+                        <th>Prefix</th>
+                        <th>Root Word</th>
+                        <th>Suffix</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>unhelpful</td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                    </tr>
+                    <tr>
+                        <td>replaying</td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                    </tr>
+                    <tr>
+                        <td>colorless</td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                    </tr>
+                    <tr>
+                        <td>preschool</td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                    </tr>
+                    <tr>
+                        <td>quickly</td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+        
+        <!-- Section 7: Word Analysis Challenge -->
+        <div class="section">
+            <h3 data-section="7">Word Detective Challenge</h3>
+            <div class="instructions">Read each sentence. Underline the word with a prefix or suffix. Then write what the word means.</div>
+            
+            <div class="word-detective-items">
+                <div class="detective-item">
+                    <div class="detective-sentence">1. The magician made the rabbit disappear.</div>
+                    <div class="detective-answer">Meaning: <span class="fill-blank"></span></div>
+                </div>
+                
+                <div class="detective-item">
+                    <div class="detective-sentence">2. My little sister is fearless when she climbs trees.</div>
+                    <div class="detective-answer">Meaning: <span class="fill-blank"></span></div>
+                </div>
+                
+                <div class="detective-item">
+                    <div class="detective-sentence">3. We need to preheat the oven before baking cookies.</div>
+                    <div class="detective-answer">Meaning: <span class="fill-blank"></span></div>
+                </div>
+                
+                <div class="detective-item">
+                    <div class="detective-sentence">4. The painter created a beautiful picture.</div>
+                    <div class="detective-answer">Meaning: <span class="fill-blank"></span></div>
+                </div>
+                
+                <div class="detective-item">
+                    <div class="detective-sentence">5. Please reread the instructions carefully.</div>
+                    <div class="detective-answer">Meaning: <span class="fill-blank"></span></div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Bonus Section -->
+        <div class="section bonus-section">
+            <h3 data-section="Bonus">Create Your Own!</h3>
+            <div class="instructions">Use the prefixes and suffixes you learned to create 3 new words. Write a sentence using each word.</div>
+            
+            <div class="create-your-own">
+                <div class="create-item">
+                    <label>1. New word:</label>
+                    <span class="fill-blank"></span>
+                    <label style="margin-top: 12px;">Sentence:</label>
+                    <div class="sentence-line"></div>
+                </div>
+                
+                <div class="create-item">
+                    <label>2. New word:</label>
+                    <span class="fill-blank"></span>
+                    <label style="margin-top: 12px;">Sentence:</label>
+                    <div class="sentence-line"></div>
+                </div>
+                
+                <div class="create-item">
+                    <label>3. New word:</label>
+                    <span class="fill-blank"></span>
+                    <label style="margin-top: 12px;">Sentence:</label>
+                    <div class="sentence-line"></div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Footer -->
+        <div class="worksheet-footer">
+            Great job learning about word parts! Keep practicing to become a word expert!
+        </div>
+    </div>
+</body>
+</html>

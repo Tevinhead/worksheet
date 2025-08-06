@@ -1,0 +1,910 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Parts of a Plant - Premium Science Worksheet</title>
+    <style>
+        /* Premium Font Import */
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Merriweather:wght@300;400&display=swap');
+        
+        /* CSS Variables for Premium Design System */
+        :root {
+            --primary-green: #2E7D32;
+            --accent-green: #66BB6A;
+            --light-green: #E8F5E9;
+            --soft-green: #C8E6C9;
+            --primary-blue: #1976D2;
+            --accent-blue: #64B5F6;
+            --light-blue: #E3F2FD;
+            --warm-orange: #FF7043;
+            --light-orange: #FFF3E0;
+            --text-primary: #1A1A1A;
+            --text-secondary: #424242;
+            --text-muted: #757575;
+            --border-light: #E0E0E0;
+            --shadow-sm: 0 2px 4px rgba(0,0,0,0.08);
+            --shadow-md: 0 4px 8px rgba(0,0,0,0.12);
+            --shadow-lg: 0 8px 16px rgba(0,0,0,0.16);
+            --gradient-green: linear-gradient(135deg, #66BB6A 0%, #43A047 100%);
+            --gradient-blue: linear-gradient(135deg, #64B5F6 0%, #42A5F5 100%);
+        }
+        
+        /* Global Reset and Premium Typography */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            line-height: 1.7;
+            color: var(--text-primary);
+            background: #FAFAFA;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+        
+        /* Premium A4 Worksheet Container */
+        .worksheet {
+            width: 210mm;
+            min-height: 297mm;
+            padding: 12mm;
+            box-sizing: border-box;
+            margin: 0 auto;
+            background: white;
+            box-shadow: 0 0 30px rgba(0,0,0,0.1);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        /* Decorative Background Pattern */
+        .worksheet::before {
+            content: '';
+            position: absolute;
+            top: -50px;
+            right: -50px;
+            width: 300px;
+            height: 300px;
+            background: radial-gradient(circle, var(--light-green) 0%, transparent 70%);
+            opacity: 0.3;
+            z-index: 0;
+        }
+        
+        .worksheet > * {
+            position: relative;
+            z-index: 1;
+        }
+        
+        /* Premium Typography Scale */
+        h1 {
+            font-size: 32pt;
+            font-weight: 700;
+            color: var(--primary-green);
+            margin-bottom: 16px;
+            letter-spacing: -0.5px;
+            text-align: center;
+            position: relative;
+            padding-bottom: 16px;
+        }
+        
+        h1::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background: var(--gradient-green);
+            border-radius: 2px;
+        }
+        
+        h2 {
+            font-size: 18pt;
+            font-weight: 600;
+            color: var(--primary-green);
+            margin-top: 28px;
+            margin-bottom: 16px;
+            display: flex;
+            align-items: center;
+            position: relative;
+            padding-left: 12px;
+        }
+        
+        h2::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            width: 4px;
+            height: 100%;
+            background: var(--gradient-green);
+            border-radius: 2px;
+        }
+        
+        h3 {
+            font-size: 14pt;
+            font-weight: 600;
+            color: var(--text-primary);
+            margin-top: 20px;
+            margin-bottom: 12px;
+        }
+        
+        body {
+            font-size: 12pt;
+            font-weight: 400;
+        }
+        
+        /* Premium Student Information Section */
+        .student-info {
+            background: linear-gradient(135deg, var(--light-blue) 0%, transparent 100%);
+            border: 2px solid var(--accent-blue);
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 24px;
+            box-shadow: var(--shadow-sm);
+        }
+        
+        .student-info p {
+            margin: 8px 0;
+            font-weight: 500;
+            color: var(--text-secondary);
+        }
+        
+        .student-info input {
+            border: none;
+            border-bottom: 2px dotted var(--primary-blue);
+            background: transparent;
+            font-family: 'Merriweather', serif;
+            font-size: 12pt;
+            width: 200px;
+            margin-left: 8px;
+        }
+        
+        /* Premium Learning Objectives */
+        .learning-objectives {
+            background: linear-gradient(to right, var(--light-green), transparent);
+            border-left: 5px solid var(--primary-green);
+            border-radius: 0 12px 12px 0;
+            padding: 20px 24px;
+            margin-bottom: 28px;
+            box-shadow: var(--shadow-sm);
+        }
+        
+        .learning-objectives h3 {
+            color: var(--primary-green);
+            font-size: 15pt;
+            margin-bottom: 12px;
+        }
+        
+        .learning-objectives ul {
+            list-style: none;
+            padding-left: 0;
+        }
+        
+        .learning-objectives li {
+            position: relative;
+            padding-left: 28px;
+            margin-bottom: 8px;
+            color: var(--text-secondary);
+        }
+        
+        .learning-objectives li::before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: var(--accent-green);
+            font-weight: 700;
+            font-size: 16px;
+        }
+        
+        /* Activity Sections with Premium Styling */
+        .activity-section {
+            margin-bottom: 18px;
+            page-break-inside: avoid;
+            background: #FFFFFF;
+            border-radius: 12px;
+            padding: 16px;
+            box-shadow: var(--shadow-sm);
+            border: 1px solid var(--border-light);
+            transition: box-shadow 0.3s ease;
+        }
+        
+        /* Premium Instruction Boxes */
+        .instruction-box {
+            background: var(--light-blue);
+            border-left: 4px solid var(--primary-blue);
+            border-radius: 8px;
+            padding: 16px 20px;
+            margin: 16px 0;
+            font-size: 12pt;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .instruction-box::before {
+            content: '📝';
+            position: absolute;
+            right: 16px;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 24px;
+            opacity: 0.3;
+        }
+        
+        .instruction-box strong {
+            color: var(--primary-blue);
+            font-weight: 600;
+        }
+        
+        /* Premium Word Bank */
+        .word-bank {
+            background: linear-gradient(135deg, var(--light-orange) 0%, #FFF8E1 100%);
+            border: 2px dashed var(--warm-orange);
+            border-radius: 12px;
+            padding: 20px;
+            margin: 20px 0;
+            text-align: center;
+            box-shadow: var(--shadow-sm);
+        }
+        
+        .word-bank strong {
+            color: var(--warm-orange);
+            font-size: 13pt;
+            display: block;
+            margin-bottom: 12px;
+        }
+        
+        .word-bank span {
+            display: inline-block;
+            background: white;
+            padding: 8px 20px;
+            margin: 6px;
+            border-radius: 25px;
+            font-weight: 500;
+            color: var(--text-primary);
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            border: 1px solid var(--border-light);
+        }
+        
+        /* Premium Answer Lines */
+        .answer-line {
+            display: inline-block;
+            width: 200px;
+            border-bottom: 2px solid var(--primary-green);
+            margin: 0 8px;
+            position: relative;
+            vertical-align: bottom;
+        }
+        
+        /* Vocabulary Support Styling */
+        .vocabulary-support {
+            background: var(--light-green);
+            border-radius: 8px;
+            padding: 12px 16px;
+            margin-top: 16px;
+            font-style: italic;
+            color: var(--text-secondary);
+            font-size: 12pt;
+            position: relative;
+            padding-left: 40px;
+        }
+        
+        .vocabulary-support::before {
+            content: '💡';
+            position: absolute;
+            left: 12px;
+            top: 12px;
+            font-size: 20px;
+        }
+        
+        /* Premium Tables */
+        table {
+            width: 100%;
+            border-collapse: separate;
+            border-spacing: 0;
+            margin: 20px 0;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: var(--shadow-sm);
+        }
+        
+        th, td {
+            padding: 14px 20px;
+            text-align: left;
+            border-bottom: 1px solid var(--border-light);
+        }
+        
+        th {
+            background: var(--gradient-green);
+            color: white;
+            font-weight: 600;
+            font-size: 12pt;
+        }
+        
+        td {
+            background: white;
+            font-size: 12pt;
+        }
+        
+        tr:last-child td {
+            border-bottom: none;
+        }
+        
+        tr:nth-child(even) td {
+            background: #F8F9FA;
+        }
+        
+        /* Premium Drawing Box */
+        .drawing-box {
+            background: linear-gradient(to bottom, #FFFFFF 0%, var(--light-green) 100%);
+            border: 2px solid var(--accent-green);
+            border-radius: 12px;
+            height: 160px;
+            margin: 20px 0;
+            position: relative;
+            box-shadow: inset 0 2px 4px rgba(0,0,0,0.05);
+        }
+        
+        .drawing-box p {
+            position: absolute;
+            top: 12px;
+            left: 16px;
+            margin: 0;
+            color: var(--text-muted);
+            font-size: 11pt;
+            font-style: italic;
+        }
+        
+        /* Premium Checklist */
+        ul {
+            list-style: none;
+            padding-left: 0;
+        }
+        
+        .activity-section ul li {
+            position: relative;
+            padding-left: 32px;
+            margin-bottom: 10px;
+            font-size: 12pt;
+        }
+        
+        .activity-section ul li::before {
+            content: '□';
+            position: absolute;
+            left: 0;
+            color: var(--accent-green);
+            font-size: 18px;
+            font-weight: 700;
+        }
+        
+        /* Premium Plant Facts Box */
+        .plant-facts {
+            background: linear-gradient(135deg, var(--light-green) 0%, #F1F8E9 100%);
+            border: 2px solid var(--accent-green);
+            border-radius: 16px;
+            padding: 16px;
+            margin: 20px 0;
+            box-shadow: var(--shadow-md);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .plant-facts::before {
+            content: '🌿';
+            position: absolute;
+            right: 20px;
+            top: 20px;
+            font-size: 48px;
+            opacity: 0.2;
+        }
+        
+        .plant-facts h3 {
+            color: var(--primary-green);
+            font-size: 16pt;
+            margin-bottom: 16px;
+        }
+        
+        .plant-facts ul {
+            list-style: none;
+        }
+        
+        .plant-facts li {
+            padding-left: 0;
+            margin-bottom: 12px;
+            padding: 12px;
+            background: white;
+            border-radius: 8px;
+            box-shadow: var(--shadow-sm);
+        }
+        
+        .plant-facts li strong {
+            color: var(--primary-green);
+            font-weight: 600;
+        }
+        
+        /* Premium Self-Assessment */
+        .self-assessment {
+            background: linear-gradient(135deg, var(--light-blue) 0%, #E1F5FE 100%);
+            border: 2px solid var(--primary-blue);
+            border-radius: 16px;
+            padding: 16px;
+            margin: 20px 0;
+            box-shadow: var(--shadow-md);
+        }
+        
+        .self-assessment h3 {
+            color: var(--primary-blue);
+            font-size: 16pt;
+            margin-bottom: 16px;
+        }
+        
+        .self-assessment table {
+            box-shadow: none;
+            border-radius: 8px;
+        }
+        
+        .self-assessment td {
+            background: white;
+            padding: 12px 16px;
+            font-size: 12pt;
+        }
+        
+        .self-assessment td:first-child {
+            font-weight: 500;
+            color: var(--text-secondary);
+        }
+        
+        .self-assessment td:last-child {
+            text-align: center;
+            font-size: 20px;
+            letter-spacing: 4px;
+        }
+        
+        /* Premium Teacher Section */
+        .teacher-section {
+            background: linear-gradient(135deg, var(--light-orange) 0%, #FFF8E1 100%);
+            border-top: 3px dashed var(--warm-orange);
+            border-radius: 16px 16px 0 0;
+            padding: 16px;
+            margin-top: 24px;
+            box-shadow: var(--shadow-md);
+        }
+        
+        .teacher-section h3 {
+            color: var(--warm-orange);
+            font-size: 16pt;
+            margin-bottom: 20px;
+        }
+        
+        .teacher-section table th {
+            background: var(--warm-orange);
+        }
+        
+        /* Premium SVG Plant Diagram */
+        .plant-diagram-container {
+            background: linear-gradient(to bottom, #E3F2FD 0%, #E8F5E9 100%);
+            border: 3px solid var(--primary-green);
+            border-radius: 16px;
+            padding: 20px;
+            margin: 20px 0;
+            box-shadow: var(--shadow-md);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 280px;
+        }
+        
+        /* Answer Area Styling */
+        ol {
+            counter-reset: question;
+            list-style: none;
+            padding-left: 0;
+        }
+        
+        ol li {
+            counter-increment: question;
+            position: relative;
+            padding-left: 40px;
+            margin-bottom: 20px;
+        }
+        
+        ol li::before {
+            content: counter(question);
+            position: absolute;
+            left: 0;
+            top: 0;
+            background: var(--gradient-green);
+            color: white;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+            font-size: 14px;
+        }
+        
+        /* Think and Answer Section */
+        .think-answer-item {
+            background: var(--light-blue);
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 20px;
+            box-shadow: var(--shadow-sm);
+        }
+        
+        .think-answer-item p:first-child {
+            font-weight: 600;
+            color: var(--primary-blue);
+            margin-bottom: 12px;
+        }
+        
+        .answer-lines {
+            border-bottom: 1px solid var(--text-muted);
+            min-height: 24px;
+            margin-bottom: 8px;
+        }
+        
+        /* Print Optimization */
+        @media print {
+            body {
+                background: white;
+            }
+            
+            .worksheet {
+                box-shadow: none;
+                margin: 0;
+            }
+            
+            .activity-section {
+                box-shadow: none;
+                border: 1px solid var(--border-light);
+            }
+            
+            .plant-facts, .self-assessment, .teacher-section {
+                box-shadow: none;
+            }
+            
+            h2 {
+                page-break-after: avoid;
+            }
+            
+            .activity-section {
+                page-break-inside: avoid;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="worksheet">
+        <!-- Premium Header with Student Information -->
+        <h1>Parts of a Plant</h1>
+        <div class="student-info">
+            <p>Name: <input type="text" style="width: 300px;" /> Date: <input type="text" style="width: 120px;" /></p>
+            <p>Class: <input type="text" style="width: 150px;" /> Teacher: <input type="text" style="width: 250px;" /></p>
+        </div>
+        
+        <!-- Learning Objectives with Premium Design -->
+        <div class="learning-objectives">
+            <h3>Learning Objectives:</h3>
+            <p>By the end of this worksheet, you will be able to:</p>
+            <ul>
+                <li>Identify the five main parts of a plant</li>
+                <li>Describe the function of each plant part</li>
+                <li>Explain how plant parts work together</li>
+                <li>Apply your knowledge to real-world examples</li>
+            </ul>
+        </div>
+        
+        <!-- Premium SVG Plant Diagram -->
+        <div class="activity-section">
+            <h2>Plant Diagram</h2>
+            <div class="plant-diagram-container">
+                <svg width="400" height="320" viewBox="0 0 400 320" xmlns="http://www.w3.org/2000/svg">
+                    <!-- Sky background -->
+                    <rect x="0" y="0" width="400" height="180" fill="#E3F2FD"/>
+                    
+                    <!-- Ground -->
+                    <rect x="0" y="180" width="400" height="140" fill="#8D6E63"/>
+                    <rect x="0" y="180" width="400" height="10" fill="#5D4037"/>
+                    
+                    <!-- Sun -->
+                    <circle cx="350" cy="50" r="30" fill="#FFF59D" opacity="0.8"/>
+                    <circle cx="350" cy="50" r="25" fill="#FFEB3B"/>
+                    
+                    <!-- Roots -->
+                    <g id="roots">
+                        <path d="M200 190 Q180 220 170 250" stroke="#795548" stroke-width="4" fill="none"/>
+                        <path d="M200 190 Q190 220 185 250" stroke="#795548" stroke-width="3" fill="none"/>
+                        <path d="M200 190 Q210 220 215 250" stroke="#795548" stroke-width="3" fill="none"/>
+                        <path d="M200 190 Q220 220 230 250" stroke="#795548" stroke-width="4" fill="none"/>
+                        <path d="M200 190 Q200 220 200 250" stroke="#795548" stroke-width="5" fill="none"/>
+                        <!-- Root hairs -->
+                        <circle cx="170" cy="240" r="2" fill="#8D6E63"/>
+                        <circle cx="185" cy="235" r="2" fill="#8D6E63"/>
+                        <circle cx="200" cy="240" r="2" fill="#8D6E63"/>
+                        <circle cx="215" cy="235" r="2" fill="#8D6E63"/>
+                        <circle cx="230" cy="240" r="2" fill="#8D6E63"/>
+                    </g>
+                    
+                    <!-- Stem -->
+                    <g id="stem">
+                        <rect x="195" y="120" width="10" height="70" fill="#66BB6A"/>
+                        <rect x="197" y="120" width="6" height="70" fill="#81C784"/>
+                    </g>
+                    
+                    <!-- Leaves -->
+                    <g id="leaves">
+                        <!-- Left leaf -->
+                        <ellipse cx="170" cy="140" rx="25" ry="15" fill="#4CAF50" transform="rotate(-30 170 140)"/>
+                        <path d="M170 140 Q160 140 145 140" stroke="#388E3C" stroke-width="1" fill="none"/>
+                        
+                        <!-- Right leaf -->
+                        <ellipse cx="230" cy="150" rx="25" ry="15" fill="#4CAF50" transform="rotate(30 230 150)"/>
+                        <path d="M230 150 Q240 150 255 150" stroke="#388E3C" stroke-width="1" fill="none"/>
+                        
+                        <!-- Top leaves -->
+                        <ellipse cx="185" cy="125" rx="20" ry="12" fill="#66BB6A" transform="rotate(-20 185 125)"/>
+                        <ellipse cx="215" cy="125" rx="20" ry="12" fill="#66BB6A" transform="rotate(20 215 125)"/>
+                    </g>
+                    
+                    <!-- Flower -->
+                    <g id="flower">
+                        <!-- Flower center -->
+                        <circle cx="200" cy="100" r="15" fill="#FFF59D"/>
+                        <circle cx="200" cy="100" r="12" fill="#FFEB3B"/>
+                        
+                        <!-- Petals -->
+                        <ellipse cx="200" cy="80" rx="12" ry="20" fill="#E91E63"/>
+                        <ellipse cx="220" cy="90" rx="12" ry="20" fill="#E91E63" transform="rotate(45 220 90)"/>
+                        <ellipse cx="220" cy="110" rx="12" ry="20" fill="#E91E63" transform="rotate(90 220 110)"/>
+                        <ellipse cx="200" cy="120" rx="12" ry="20" fill="#E91E63" transform="rotate(180 200 120)"/>
+                        <ellipse cx="180" cy="110" rx="12" ry="20" fill="#E91E63" transform="rotate(-90 180 110)"/>
+                        <ellipse cx="180" cy="90" rx="12" ry="20" fill="#E91E63" transform="rotate(-45 180 90)"/>
+                        
+                        <!-- Seeds in center -->
+                        <circle cx="195" cy="98" r="2" fill="#795548"/>
+                        <circle cx="200" cy="95" r="2" fill="#795548"/>
+                        <circle cx="205" cy="98" r="2" fill="#795548"/>
+                        <circle cx="200" cy="102" r="2" fill="#795548"/>
+                        <circle cx="195" cy="105" r="2" fill="#795548"/>
+                        <circle cx="205" cy="105" r="2" fill="#795548"/>
+                    </g>
+                    
+                    <!-- Label points (invisible, for student reference) -->
+                    <circle cx="200" cy="230" r="3" fill="none" stroke="#666" stroke-width="1" stroke-dasharray="2,2" opacity="0.5"/>
+                    <circle cx="200" cy="155" r="3" fill="none" stroke="#666" stroke-width="1" stroke-dasharray="2,2" opacity="0.5"/>
+                    <circle cx="170" cy="140" r="3" fill="none" stroke="#666" stroke-width="1" stroke-dasharray="2,2" opacity="0.5"/>
+                    <circle cx="200" cy="100" r="3" fill="none" stroke="#666" stroke-width="1" stroke-dasharray="2,2" opacity="0.5"/>
+                    <circle cx="200" cy="100" r="3" fill="none" stroke="#666" stroke-width="1" stroke-dasharray="2,2" opacity="0.5"/>
+                </svg>
+            </div>
+        </div>
+        
+        <!-- Activity 1: Labeling with Premium Styling -->
+        <div class="activity-section">
+            <h2>Activity 1: Label the Plant Parts</h2>
+            <div class="instruction-box">
+                <strong>Instructions:</strong> Use the words from the word bank to label each part of the plant in the diagram above. Draw lines from the words to the correct parts.
+            </div>
+            
+            <div class="word-bank">
+                <strong>Word Bank:</strong>
+                <span>roots</span>
+                <span>stem</span>
+                <span>leaves</span>
+                <span>flower</span>
+                <span>seeds</span>
+            </div>
+            
+            <p class="vocabulary-support">
+                Hint: The roots are underground, the stem holds up the plant, leaves are green and flat, 
+                the flower is colorful, and seeds help make new plants.
+            </p>
+        </div>
+        
+        <!-- Activity 2: Matching with Premium Table -->
+        <div class="activity-section">
+            <h2>Activity 2: Match Parts to Functions</h2>
+            <div class="instruction-box">
+                <strong>Instructions:</strong> Draw a line to match each plant part with its job. Think carefully - they are mixed up!
+            </div>
+            
+            <table>
+                <tr>
+                    <th>Plant Part</th>
+                    <th>Function (Job)</th>
+                </tr>
+                <tr>
+                    <td>1. Roots</td>
+                    <td>A. Makes food for the plant using sunlight</td>
+                </tr>
+                <tr>
+                    <td>2. Stem</td>
+                    <td>B. Attracts insects and makes seeds</td>
+                </tr>
+                <tr>
+                    <td>3. Leaves</td>
+                    <td>C. Holds the plant up and carries water</td>
+                </tr>
+                <tr>
+                    <td>4. Flower</td>
+                    <td>D. Grows into new plants</td>
+                </tr>
+                <tr>
+                    <td>5. Seeds</td>
+                    <td>E. Takes in water and nutrients from soil</td>
+                </tr>
+            </table>
+        </div>
+        
+        <!-- Activity 3: Fill-in-the-blanks with Premium Styling -->
+        <div class="activity-section">
+            <h2>Activity 3: Complete the Sentences</h2>
+            <div class="instruction-box">
+                <strong>Instructions:</strong> Fill in the blanks using the correct plant part. Each word is used only once.
+            </div>
+            
+            <div class="word-bank">
+                <strong>Words to use:</strong> 
+                <span>roots</span>
+                <span>stem</span>
+                <span>leaves</span>
+                <span>flower</span>
+                <span>seeds</span>
+            </div>
+            
+            <ol>
+                <li>The <span class="answer-line"></span> are like straws that drink water from the soil.</li>
+                <li>Green <span class="answer-line"></span> use sunlight to make food for the plant.</li>
+                <li>The strong <span class="answer-line"></span> is like an elevator, moving water up to all parts.</li>
+                <li>A colorful <span class="answer-line"></span> helps the plant make new seeds.</li>
+                <li>Tiny <span class="answer-line"></span> can grow into whole new plants!</li>
+            </ol>
+        </div>
+        
+        <!-- Activity 4: Drawing with Premium Box -->
+        <div class="activity-section">
+            <h2>Activity 4: Draw and Label Your Own Plant</h2>
+            <div class="instruction-box">
+                <strong>Instructions:</strong> Draw a plant in the box below. Make sure to include all 5 parts we learned about. Label each part clearly.
+            </div>
+            
+            <div class="drawing-box">
+                <p>Remember to draw: roots (underground), stem, leaves, flower, and seeds</p>
+            </div>
+            
+            <p><strong>Checklist for your drawing:</strong></p>
+            <ul>
+                <li>I drew roots under the soil line</li>
+                <li>I drew a stem holding up the plant</li>
+                <li>I drew leaves on the stem</li>
+                <li>I drew a flower at the top</li>
+                <li>I showed where seeds would be</li>
+                <li>I labeled all 5 parts</li>
+            </ul>
+        </div>
+        
+        <!-- Activity 5: Think and Answer with Premium Design -->
+        <div class="activity-section">
+            <h2>Activity 5: Think and Answer</h2>
+            <div class="instruction-box">
+                <strong>Instructions:</strong> Use complete sentences to answer these questions. Think about what you've learned!
+            </div>
+            
+            <ol style="list-style: none; padding: 0;">
+                <li class="think-answer-item">
+                    <p><strong>Why do you think roots grow underground instead of above ground?</strong></p>
+                    <div class="answer-lines"></div>
+                    <div class="answer-lines"></div>
+                </li>
+                <li class="think-answer-item">
+                    <p><strong>What would happen to a plant if it had no leaves? Explain your thinking.</strong></p>
+                    <div class="answer-lines"></div>
+                    <div class="answer-lines"></div>
+                </li>
+                <li class="think-answer-item">
+                    <p><strong>How do all the plant parts work together to help the plant survive?</strong></p>
+                    <div class="answer-lines"></div>
+                    <div class="answer-lines"></div>
+                    <div class="answer-lines"></div>
+                </li>
+            </ol>
+        </div>
+        
+        <!-- Premium Plant Facts Section -->
+        <div class="plant-facts">
+            <h3>Amazing Plant Facts!</h3>
+            <ul>
+                <li><strong>Did you know?</strong> Some plant roots can grow over 30 feet deep to find water!</li>
+                <li><strong>Fun fact:</strong> Leaves have tiny holes called stomata that help them "breathe"</li>
+                <li><strong>Cool science:</strong> The green color in leaves comes from chlorophyll, which helps make food</li>
+                <li><strong>Nature's design:</strong> Flowers use bright colors and sweet smells to attract helpful insects</li>
+                <li><strong>Life cycle:</strong> One sunflower can make over 1,000 seeds for new plants!</li>
+            </ul>
+        </div>
+        
+        <!-- Premium Self-Assessment Section -->
+        <div class="self-assessment">
+            <h3>How Did I Do? (Self-Assessment)</h3>
+            <p>Color in the stars to show how well you understood each part:</p>
+            <table>
+                <tr>
+                    <td>I can name all 5 plant parts</td>
+                    <td>☆ ☆ ☆ ☆ ☆</td>
+                </tr>
+                <tr>
+                    <td>I know what each part does</td>
+                    <td>☆ ☆ ☆ ☆ ☆</td>
+                </tr>
+                <tr>
+                    <td>I can draw and label a plant</td>
+                    <td>☆ ☆ ☆ ☆ ☆</td>
+                </tr>
+                <tr>
+                    <td>I understand how plants work</td>
+                    <td>☆ ☆ ☆ ☆ ☆</td>
+                </tr>
+            </table>
+            <p style="margin-top: 20px;"><strong>One new thing I learned today:</strong></p>
+            <div class="answer-lines"></div>
+            <div class="answer-lines"></div>
+        </div>
+        
+        <!-- Premium Teacher Section -->
+        <div class="teacher-section">
+            <h3>Teacher Feedback Section</h3>
+            <table>
+                <tr>
+                    <th>Activity</th>
+                    <th>Points Possible</th>
+                    <th>Points Earned</th>
+                    <th>Comments</th>
+                </tr>
+                <tr>
+                    <td>Activity 1: Labeling</td>
+                    <td>5</td>
+                    <td>____</td>
+                    <td>________________</td>
+                </tr>
+                <tr>
+                    <td>Activity 2: Matching</td>
+                    <td>5</td>
+                    <td>____</td>
+                    <td>________________</td>
+                </tr>
+                <tr>
+                    <td>Activity 3: Fill-in-blanks</td>
+                    <td>5</td>
+                    <td>____</td>
+                    <td>________________</td>
+                </tr>
+                <tr>
+                    <td>Activity 4: Drawing</td>
+                    <td>6</td>
+                    <td>____</td>
+                    <td>________________</td>
+                </tr>
+                <tr>
+                    <td>Activity 5: Think & Answer</td>
+                    <td>9</td>
+                    <td>____</td>
+                    <td>________________</td>
+                </tr>
+                <tr>
+                    <td><strong>Total Score</strong></td>
+                    <td><strong>30</strong></td>
+                    <td><strong>____</strong></td>
+                    <td>________________</td>
+                </tr>
+            </table>
+            <p style="margin-top: 20px;"><strong>Overall Comments:</strong></p>
+            <div class="answer-lines"></div>
+            <div class="answer-lines"></div>
+        </div>
+    </div>
+</body>
+</html>

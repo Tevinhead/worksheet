@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Grade 3 Fractions Practice</title>
+    <style>
+        @page {
+            size: A4;
+            margin: 12mm;
+        }
+        
+        body {
+            font-family: Arial, sans-serif;
+            font-size: 14pt;
+            line-height: 1.6;
+            margin: 0;
+            padding: 20px;
+            color: #333;
+        }
+        
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+            page-break-inside: avoid;
+        }
+        
+        h1 {
+            font-size: 24pt;
+            color: #2c3e50;
+            margin-bottom: 10px;
+        }
+        
+        .student-info {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 30px;
+            font-size: 12pt;
+        }
+        
+        .student-info div {
+            border-bottom: 1px solid #333;
+            min-width: 150px;
+            padding-bottom: 2px;
+        }
+        
+        .section {
+            margin-bottom: 25px;
+            page-break-inside: avoid;
+        }
+        
+        .section-title {
+            font-size: 16pt;
+            font-weight: bold;
+            color: #34495e;
+            margin-bottom: 15px;
+            padding: 5px;
+            background-color: #ecf0f1;
+        }
+        
+        .problem {
+            margin-bottom: 20px;
+            page-break-inside: avoid;
+        }
+        
+        .problem-number {
+            font-weight: bold;
+            margin-right: 10px;
+        }
+        
+        .fraction-visual {
+            display: inline-block;
+            margin: 10px 20px;
+        }
+        
+        .shape-container {
+            display: inline-block;
+            margin: 0 10px;
+        }
+        
+        .circle, .rectangle {
+            display: inline-block;
+            border: 2px solid #333;
+        }
+        
+        .circle {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .rectangle {
+            width: 120px;
+            height: 40px;
+            display: flex;
+        }
+        
+        .part {
+            flex: 1;
+            border-right: 1px solid #333;
+        }
+        
+        .part:last-child {
+            border-right: none;
+        }
+        
+        .filled {
+            background-color: #3498db;
+        }
+        
+        .answer-line {
+            display: inline-block;
+            width: 60px;
+            border-bottom: 1px solid #333;
+            margin: 0 5px;
+        }
+        
+        .answer-space {
+            height: 40px;
+            border: 1px solid #ccc;
+            margin: 10px 0;
+            padding: 5px;
+        }
+        
+        .instructions {
+            font-style: italic;
+            color: #7f8c8d;
+            margin-bottom: 15px;
+            font-size: 12pt;
+        }
+        
+        .word-problem {
+            background-color: #f8f9fa;
+            padding: 15px;
+            border-radius: 5px;
+            margin: 15px 0;
+        }
+        
+        @media print {
+            body {
+                padding: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>Fractions Practice - Grade 3</h1>
+        <div class="student-info">
+            <div>Name: _____________________</div>
+            <div>Date: _____________________</div>
+            <div>Class: _____________________</div>
+        </div>
+    </div>
+
+    <div class="section">
+        <div class="section-title">Part 1: Identifying Fractions</div>
+        <div class="instructions">Look at the shaded parts and write the fraction.</div>
+        
+        <div class="problem">
+            <span class="problem-number">1.</span>
+            <div class="shape-container">
+                <div class="rectangle">
+                    <div class="part filled"></div>
+                    <div class="part"></div>
+                    <div class="part"></div>
+                    <div class="part"></div>
+                </div>
+            </div>
+            <span>= <span class="answer-line"></span></span>
+        </div>
+
+        <div class="problem">
+            <span class="problem-number">2.</span>
+            <div class="shape-container">
+                <div class="rectangle">
+                    <div class="part filled"></div>
+                    <div class="part filled"></div>
+                    <div class="part filled"></div>
+                    <div class="part"></div>
+                </div>
+            </div>
+            <span>= <span class="answer-line"></span></span>
+        </div>
+
+        <div class="problem">
+            <span class="problem-number">3.</span>
+            <div class="shape-container">
+                <div class="rectangle">
+                    <div class="part filled"></div>
+                    <div class="part filled"></div>
+                    <div class="part"></div>
+                </div>
+            </div>
+            <span>= <span class="answer-line"></span></span>
+        </div>
+    </div>
+
+    <div class="section">
+        <div class="section-title">Part 2: Shading Fractions</div>
+        <div class="instructions">Shade the correct number of parts to show each fraction.</div>
+        
+        <div class="problem">
+            <span class="problem-number">4.</span>
+            <span>Shade 2/5</span>
+            <div class="shape-container">
+                <div class="rectangle">
+                    <div class="part"></div>
+                    <div class="part"></div>
+                    <div class="part"></div>
+                    <div class="part"></div>
+                    <div class="part"></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="problem">
+            <span class="problem-number">5.</span>
+            <span>Shade 1/3</span>
+            <div class="shape-container">
+                <div class="rectangle">
+                    <div class="part"></div>
+                    <div class="part"></div>
+                    <div class="part"></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="problem">
+            <span class="problem-number">6.</span>
+            <span>Shade 3/6</span>
+            <div class="shape-container">
+                <div class="rectangle">
+                    <div class="part"></div>
+                    <div class="part"></div>
+                    <div class="part"></div>
+                    <div class="part"></div>
+                    <div class="part"></div>
+                    <div class="part"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="section">
+        <div class="section-title">Part 3: Comparing Fractions</div>
+        <div class="instructions">Circle the larger fraction.</div>
+        
+        <div class="problem">
+            <span class="problem-number">7.</span>
+            <span style="margin: 0 20px;">1/2</span>
+            <span style="margin: 0 20px;">or</span>
+            <span style="margin: 0 20px;">1/4</span>
+        </div>
+
+        <div class="problem">
+            <span class="problem-number">8.</span>
+            <span style="margin: 0 20px;">2/3</span>
+            <span style="margin: 0 20px;">or</span>
+            <span style="margin: 0 20px;">1/3</span>
+        </div>
+
+        <div class="problem">
+            <span class="problem-number">9.</span>
+            <span style="margin: 0 20px;">3/4</span>
+            <span style="margin: 0 20px;">or</span>
+            <span style="margin: 0 20px;">2/4</span>
+        </div>
+    </div>
+
+    <div class="section">
+        <div class="section-title">Part 4: Word Problems</div>
+        
+        <div class="word-problem">
+            <div class="problem">
+                <span class="problem-number">10.</span>
+                Sarah ate 2 slices of a pizza that was cut into 8 equal slices. What fraction of the pizza did she eat?
+                <div class="answer-space"></div>
+            </div>
+        </div>
+
+        <div class="word-problem">
+            <div class="problem">
+                <span class="problem-number">11.</span>
+                Tom colored 3 parts of a flag that has 4 equal parts. What fraction of the flag did he color?
+                <div class="answer-space"></div>
+            </div>
+        </div>
+
+        <div class="word-problem">
+            <div class="problem">
+                <span class="problem-number">12.</span>
+                There are 6 apples in a basket. If 1 apple is red, what fraction of the apples are red?
+                <div class="answer-space"></div>
+            </div>
+        </div>
+    </div>
+
+    <div class="section">
+        <div class="section-title">Part 5: Matching</div>
+        <div class="instructions">Draw lines to match the fraction with its name.</div>
+        
+        <div style="display: flex; justify-content: space-around; margin-top: 20px;">
+            <div style="text-align: left;">
+                <div style="margin: 15px 0;">1/2</div>
+                <div style="margin: 15px 0;">1/4</div>
+                <div style="margin: 15px 0;">3/4</div>
+                <div style="margin: 15px 0;">1/3</div>
+            </div>
+            <div style="text-align: right;">
+                <div style="margin: 15px 0;">one third</div>
+                <div style="margin: 15px 0;">three fourths</div>
+                <div style="margin: 15px 0;">one half</div>
+                <div style="margin: 15px 0;">one fourth</div>
+            </div>
+        </div>
+    </div>
+
+    <div style="text-align: center; margin-top: 40px; font-size: 12pt;">
+        Great job! Keep practicing your fractions!
+    </div>
+</body>
+</html>
